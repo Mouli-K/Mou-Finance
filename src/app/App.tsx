@@ -1,5 +1,7 @@
-import { lazy, Suspense } from 'react';
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { lazy, Suspense, useEffect, useState, useRef } from 'react';
+import { HashRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { App as CapApp } from '@capacitor/app';
+import { motion, AnimatePresence } from 'motion/react';
 
 import { FinanceProvider, useFinance } from '@/app/finance-provider';
 import { AccountsScreen } from '@/features/accounts/accounts-screen';
@@ -26,35 +28,70 @@ function App() {
 
 function AppContent() {
   const { stage } = useFinance();
+  const location = useLocation();
+  const [showExitToast, setShowExitToast] = useState(false);
+  const lastBackPress = useRef(0);
+
+  useEffect(() => {
+    const handler = CapApp.addListener('backButton', () => {
+      const now = Date.now();
+      if (now - lastBackPress.current < 2000) {
+        CapApp.exitApp();
+      } else {
+        lastBackPress.current = now;
+        setShowExitToast(true);
+        setTimeout(() => setShowExitToast(false), 2000);
+      }
+    });
+
+    return () => {
+      handler.then(h => h.remove());
+    };
+  }, []);
 
   if (stage === 'loading') {
     return <LoadingSanctuary />;
   }
 
   return (
-    <Routes>
-      <Route
-        path="/"
-        element={
-          <AuthGate>
-            <MobileShell />
-          </AuthGate>
-        }
-      >
-        <Route index element={<Navigate to="/accounts" replace />} />
-        <Route path="accounts" element={<AccountsScreen />} />
-        <Route path="transactions" element={<TransactionsScreen />} />
+    <>
+      <Routes>
         <Route
-          path="reports"
+          path="/"
           element={
-            <Suspense fallback={<LoadingSanctuary />}>
-              <ReportsScreen />
-            </Suspense>
+            <AuthGate>
+              <MobileShell />
+            </AuthGate>
           }
-        />
-        <Route path="profile" element={<ProfileScreen />} />
-      </Route>
-    </Routes>
+        >
+          <Route index element={<Navigate to="/accounts" replace />} />
+          <Route path="accounts" element={<AccountsScreen />} />
+          <Route path="transactions" element={<TransactionsScreen />} />
+          <Route
+            path="reports"
+            element={
+              <Suspense fallback={<LoadingSanctuary />}>
+                <ReportsScreen />
+              </Suspense>
+            }
+          />
+          <Route path="profile" element={<ProfileScreen />} />
+        </Route>
+      </Routes>
+
+      <AnimatePresence>
+        {showExitToast && (
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 50 }}
+            className="fixed bottom-24 left-1/2 z-[9999] -translate-x-1/2 rounded-2xl bg-on-surface/90 px-6 py-3 text-sm font-bold text-surface shadow-2xl backdrop-blur-md"
+          >
+            Press back again to close the app
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }
 

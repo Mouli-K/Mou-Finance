@@ -47,7 +47,6 @@ interface FinanceContextValue {
   settleCreditCard: (bankAccountId: string, cardId: string, amountMinor: number) => Promise<void>;
   deleteTransaction: (id: string) => Promise<void>;
   updateProfile: (values: Pick<UserProfile, 'name' | 'email' | 'defaultCurrency' | 'avatarUrl'>) => Promise<void>;
-  flushData: () => Promise<void>;
 }
 
 const FinanceContext = createContext<FinanceContextValue | null>(null);
@@ -246,8 +245,12 @@ export function FinanceProvider({ children }: PropsWithChildren) {
 
           // 3. Restore to local SQLite
           await client.transaction(async () => {
-            // Clear existing
-            await client.execute('DELETE FROM transactions; DELETE FROM accounts; DELETE FROM credit_cards; DELETE FROM debts; DELETE FROM user_profile;');
+            // Clear existing individually - safer for Native and Web
+            await client.execute('DELETE FROM transactions');
+            await client.execute('DELETE FROM accounts');
+            await client.execute('DELETE FROM credit_cards');
+            await client.execute('DELETE FROM debts');
+            await client.execute('DELETE FROM user_profile');
             
             // Restore Profile
             await repos.profile.createProfile({
@@ -428,51 +431,6 @@ export function FinanceProvider({ children }: PropsWithChildren) {
         await runMutation(async () => {
           await repos.profile.updateProfile(values);
           await refresh();
-        });
-      },
-      flushData: async () => {
-        const client = clientRef.current;
-        if (!client) return;
-        await runMutation(async () => {
-          console.log('Provider: Starting verified ledger flush...');
-          
-          // Use executeSet instead of a single string, because WASM driver's .execute()
-          // stops at the first semicolon. This is why the previous deletes were ignored.
-          await client.executeSet([
-            { statement: 'DELETE FROM transactions' },
-            { statement: 'DELETE FROM accounts' },
-            { statement: 'DELETE FROM credit_cards' },
-            { statement: 'DELETE FROM debts' },
-            { statement: 'DELETE FROM category_aliases' },
-            // Force the driver's dirty flag to true so it actually saves to IndexedDB
-            { 
-              statement: "INSERT OR REPLACE INTO app_meta (key, value) VALUES ('last_flush', ?)", 
-              values: [new Date().toISOString()] 
-            }
-          ]);
-          
-          // Cloud Reset
-          if (auth.currentUser) {
-            const userRef = doc(db, 'sanctuaries', auth.currentUser.uid);
-            await setDoc(userRef, { 
-              ...emptySnapshot, 
-              profile: snapshot.profile,
-              lastSyncedAt: new Date().toISOString() 
-            }, { merge: true });
-          }
-          
-          // Update local state instantly so the UI clears before reload/lock
-          startTransition(() => {
-            setSnapshot({
-              ...emptySnapshot,
-              profile: snapshot.profile
-            });
-          });
-
-          console.log('Provider: Verified flush complete. Data physically erased.');
-          
-          await setStoredValue(SESSION_KEY, 'locked');
-          setStage('locked');
         });
       },
     };

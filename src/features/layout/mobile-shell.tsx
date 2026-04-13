@@ -71,12 +71,12 @@ export function MobileShell() {
                 to={tab.to}
                 className={({ isActive }) =>
                   cn(
-                    'flex flex-col items-center gap-1 rounded-[1.4rem] px-2 py-3 text-xs font-bold uppercase tracking-[0.14em] transition',
-                    isActive ? 'bg-primary text-on-primary' : 'text-on-surface-variant hover:bg-surface-container-low',
+                    'flex flex-col items-center gap-1 rounded-[1.4rem] px-1 py-2 text-[10px] font-bold uppercase tracking-[0.14em] transition',
+                    isActive ? 'bg-primary text-on-primary shadow-md' : 'text-on-surface-variant hover:bg-surface-container-low',
                   )
                 }
               >
-                <Icon size={18} />
+                <Icon size={16} />
                 <span>{tab.label}</span>
               </NavLink>
             );

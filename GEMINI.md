@@ -12,7 +12,7 @@ This document tracks the foundational mandates and current state of the Mou-Fina
 - **WASM Stability:** Implemented sequential fetching and ultra-defensive transaction handling to prevent WASM bridge crashes and "nested transaction" errors. 
 - **Sync:** Firebase Auth (Email/Password registration) and Firestore background sync are active.
 - **Cloud Restoration:** Implemented "Returning User" flow that allows users to restore their entire local SQLite vault from cloud backup via email login.
-- **Data Lifecycle:** Added robust "Flush All Data" with sentinel writes to ensure reliable physical erasure on Web drivers while preserving user identity.
+- **Data Lifecycle:** Data persistence is handled via standard CRUD operations with immediate SQLite commits and background Firebase sync. (Flush All functionality removed for rework).
 - **UI & Forms:** All form inputs updated with `forwardRef`. Implemented robust `isSubmitting` refs to prevent duplicate entries.
 - **Reports:** Precise "Balance Trajectory" calculation that isolates liquid bank assets from credit card liabilities for accurate historical trends.
 

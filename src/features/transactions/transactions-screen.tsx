@@ -423,7 +423,7 @@ export function TransactionsScreen() {
               </Select>
             </Field>
             <Field label="Notes">
-              <Textarea placeholder="Optional note" {...form.register('notes')} />
+              <Textarea placeholder="Optional note" rows={2} {...form.register('notes')} />
             </Field>
             <button 
               type="submit" 

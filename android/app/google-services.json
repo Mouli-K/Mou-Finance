@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "717254894874",
+    "project_id": "mou-finance",
+    "storage_bucket": "mou-finance.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:717254894874:android:9830a7717154971b3638a3",
+        "android_client_info": {
+          "package_name": "com.mou.finance"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "717254894874-fbdnr8a6temlho3rvtlb4eli2b6g4em6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mou.finance",
+            "certificate_hash": "72a8822d2808c2063e6647cebbf555bde5b00ddd"
+          }
+        },
+        {
+          "client_id": "717254894874-atooq9rlufuvdbgkrj1sdpotafgl7r0e.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB4dJzkbXCOHspIAz84o4VttkvvNb1PuNY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "717254894874-atooq9rlufuvdbgkrj1sdpotafgl7r0e.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

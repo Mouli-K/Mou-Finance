@@ -41,40 +41,40 @@ export class CapacitorDatabaseAdapter implements DatabaseAdapter {
 
   async transaction<T>(callback: () => Promise<T>) {
     const db = getGlobalConnection();
+    const isWeb = Capacitor.getPlatform() === 'web';
     
     if (this.transactionDepth > 0) {
       this.transactionDepth++;
-      console.log(`Adapter: Nested Transaction (depth: ${this.transactionDepth})`);
       return await callback();
     }
 
     this.transactionDepth = 1;
-    console.log('Adapter: Transaction BEGIN');
+    console.log(`Adapter: Transaction BEGIN (${isWeb ? 'Web' : 'Native'})`);
     
     let needsCommit = false;
     try {
       const status = await db.isTransactionActive();
       if (!status.result) {
-        try {
+        if (isWeb) {
+          // Web WASM driver is more stable with raw SQL transaction boundaries
           await db.execute('BEGIN TRANSACTION;');
-          needsCommit = true;
-        } catch (e: any) {
-          if (e.message?.includes('within a transaction')) {
-            console.warn('Adapter: Caught nested transaction error, continuing without new BEGIN.');
-          } else {
-            throw e;
-          }
+        } else {
+          // Native Android/iOS MUST use the official plugin methods
+          await db.beginTransaction();
         }
-      } else {
-        console.warn('Adapter: Driver reports transaction already active, skipping BEGIN.');
+        needsCommit = true;
       }
       
       const result = await callback();
       
       if (needsCommit) {
-        await db.execute('COMMIT;');
+        if (isWeb) {
+          await db.execute('COMMIT;');
+          await this.persistIfWeb(true); 
+        } else {
+          await db.commitTransaction();
+        }
         console.log('Adapter: Transaction COMMIT');
-        await this.persistIfWeb(true); 
       }
       
       return result;
@@ -85,7 +85,11 @@ export class CapacitorDatabaseAdapter implements DatabaseAdapter {
         try {
           const status = await db.isTransactionActive();
           if (status.result) {
-            await db.execute('ROLLBACK;');
+            if (isWeb) {
+              await db.execute('ROLLBACK;');
+            } else {
+              await db.rollbackTransaction();
+            }
             console.log('Adapter: Transaction ROLLBACK complete.');
           }
         } catch (rollbackError) {

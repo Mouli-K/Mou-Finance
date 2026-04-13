@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Pencil, User, Mail, Landmark, CreditCard, WalletCards, Check, Trash2, LogOut } from 'lucide-react';
+import { Pencil, User, Mail, Landmark, CreditCard, WalletCards, Check, LogOut } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 
 import { useFinance } from '@/app/finance-provider';
@@ -115,7 +115,7 @@ export function ProfileScreen() {
         </div>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-2">
+      <section className="flex flex-col gap-4">
         <button
           onClick={() => {
             if (window.confirm('Lock session and logout?')) {
@@ -126,17 +126,6 @@ export function ProfileScreen() {
         >
           <LogOut size={20} />
           <span>Logout Session</span>
-        </button>
-        <button
-          onClick={() => {
-            if (window.confirm('CRITICAL: This will PERMANENTLY delete ALL your data. Are you sure?')) {
-              useFinance().flushData();
-            }
-          }}
-          className="flex items-center justify-center gap-3 rounded-[2rem] bg-error-container py-5 text-sm font-bold text-on-error-container transition hover:bg-error hover:text-on-error"
-        >
-          <Trash2 size={20} />
-          <span>Flush All Data</span>
         </button>
       </section>
 
