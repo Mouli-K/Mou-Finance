@@ -46,8 +46,10 @@ export function Modal({ open, onClose, title, description, children, footer, cla
                 <X size={18} />
               </button>
             </div>
-            <div className="space-y-4">{children}</div>
-            {footer ? <div className="mt-6">{footer}</div> : null}
+            <div className="max-h-[70vh] overflow-y-auto pr-1 custom-scrollbar">
+              <div className="space-y-4">{children}</div>
+            </div>
+            {footer ? <div className="mt-6 border-t border-outline/10 pt-4">{footer}</div> : null}
           </motion.div>
         </motion.div>
       ) : null}

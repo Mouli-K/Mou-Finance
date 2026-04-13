@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { BarChart3, House, ReceiptText, UserRound, LogOut } from 'lucide-react';
+import { BarChart3, House, ReceiptText, UserRound, LogOut, Moon, Sun } from 'lucide-react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 
 import { APP_NAME } from '@/domain/constants';
@@ -21,7 +21,7 @@ const titles: Record<string, { title: string; subtitle: string }> = {
 };
 
 export function MobileShell() {
-  const { lock } = useFinance();
+  const { lock, theme, toggleTheme } = useFinance();
   const location = useLocation();
   const meta = titles[location.pathname] ?? titles['/accounts'];
 
@@ -34,14 +34,23 @@ export function MobileShell() {
               <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary">{APP_NAME}</p>
               <h1 className="font-headline text-2xl font-extrabold tracking-tight">{meta.title}</h1>
             </div>
-            <button
-              onClick={() => {
-                if (window.confirm('Lock session and logout?')) lock();
-              }}
-              className="rounded-2xl bg-surface-container px-4 py-3 text-on-surface-variant shadow-sm hover:bg-error-container hover:text-on-error transition-colors"
-            >
-              <LogOut size={18} />
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={toggleTheme}
+                className="rounded-2xl bg-surface-container px-4 py-3 text-on-surface-variant shadow-sm hover:bg-surface-container-high transition-colors"
+                title={theme === 'light' ? 'Dark Mode' : 'Light Mode'}
+              >
+                {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+              </button>
+              <button
+                onClick={() => {
+                  if (window.confirm('Lock session and logout?')) lock();
+                }}
+                className="rounded-2xl bg-surface-container px-4 py-3 text-on-surface-variant shadow-sm hover:bg-error-container hover:text-on-error transition-colors"
+              >
+                <LogOut size={18} />
+              </button>
+            </div>
           </div>
           <p className="max-w-2xl text-sm leading-6 text-on-surface-variant">{meta.subtitle}</p>
         </header>
@@ -71,13 +80,13 @@ export function MobileShell() {
                 to={tab.to}
                 className={({ isActive }) =>
                   cn(
-                    'flex flex-col items-center gap-1 rounded-[1.4rem] px-1 py-2 text-[10px] font-bold uppercase tracking-[0.14em] transition',
-                    isActive ? 'bg-primary text-on-primary shadow-md' : 'text-on-surface-variant hover:bg-surface-container-low',
+                    'flex flex-col items-center gap-1 rounded-[1.4rem] px-3 py-2 text-[10px] font-black uppercase tracking-[0.12em] transition-all duration-300',
+                    isActive ? 'bg-primary text-on-primary shadow-lg shadow-primary/20' : 'text-on-surface-variant hover:bg-surface-container-low',
                   )
                 }
               >
                 <Icon size={16} />
-                <span>{tab.label}</span>
+                <span className="whitespace-nowrap">{tab.label}</span>
               </NavLink>
             );
           })}

@@ -47,6 +47,8 @@ interface FinanceContextValue {
   settleCreditCard: (bankAccountId: string, cardId: string, amountMinor: number) => Promise<void>;
   deleteTransaction: (id: string) => Promise<void>;
   updateProfile: (values: Pick<UserProfile, 'name' | 'email' | 'defaultCurrency' | 'avatarUrl'>) => Promise<void>;
+  theme: 'light' | 'dark';
+  toggleTheme: () => void;
 }
 
 const FinanceContext = createContext<FinanceContextValue | null>(null);
@@ -69,6 +71,26 @@ export function FinanceProvider({ children }: PropsWithChildren) {
   const [stage, setStage] = useState<BootstrapStage>('loading');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [theme, setTheme] = useState<'light' | 'dark'>('light');
+
+  useEffect(() => {
+    getStoredValue('app_theme').then((val) => {
+      if (val === 'dark' || val === 'light') {
+        setTheme(val as any);
+      } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        setTheme('dark');
+      }
+    });
+  }, []);
+
+  useEffect(() => {
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    void setStoredValue('app_theme', theme);
+  }, [theme]);
   const [snapshot, setSnapshot] = useState<FinanceSnapshot>(emptySnapshot);
   const [user, setUser] = useState<FirebaseUser | null>(null);
   const defaultRange = useMemo(() => defaultReportRange(), []);
@@ -433,8 +455,10 @@ export function FinanceProvider({ children }: PropsWithChildren) {
           await refresh();
         });
       },
+      theme,
+      toggleTheme: () => setTheme((prev) => (prev === 'light' ? 'dark' : 'light')),
     };
-  }, [snapshot, stage, busy, error, defaultRange, refresh, user]);
+  }, [snapshot, stage, busy, error, defaultRange, refresh, user, theme]);
 
   return <FinanceContext.Provider value={value}>{children}</FinanceContext.Provider>;
 }
