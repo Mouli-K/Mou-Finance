@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user identity and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "sanctuaryTier": { "type": "string", "enum": ["Basic", "Sanctuary Tier"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Account": {
+      "title": "Financial Account",
+      "description": "Represents a bank account or savings goal.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["Salary", "Savings", "Credit"] },
+        "balance": { "type": "number" },
+        "lastFour": { "type": "string" },
+        "targetAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Active", "Closed"] }
+      },
+      "required": ["uid", "name", "type", "balance"]
+    },
+    "Loan": {
+      "title": "Loan Record",
+      "description": "Tracks money owed to or by the user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "personName": { "type": "string" },
+        "personPhoto": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["Receivable", "Payable"] },
+        "dueDate": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["Pending", "Installment", "Urgent", "Future", "Paid"] }
+      },
+      "required": ["uid", "personName", "amount", "type", "dueDate", "status"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A single financial activity log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "merchant": { "type": "string" },
+        "amount": { "type": "number" },
+        "type": { "type": "string", "enum": ["Expense", "Income"] },
+        "category": { "type": "string", "enum": ["Food", "Travel", "Utilities", "Retail", "Salary", "Other"] },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "accountId": { "type": "string" }
+      },
+      "required": ["uid", "merchant", "amount", "type", "category", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": { "schema": "User", "description": "User profile documents" },
+    "/accounts/{accountId}": { "schema": "Account", "description": "Financial accounts" },
+    "/loans/{loanId}": { "schema": "Loan", "description": "Loan records" },
+    "/transactions/{transactionId}": { "schema": "Transaction", "description": "Transaction logs" }
+  }
+}

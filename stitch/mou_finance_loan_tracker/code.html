@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#693c00",
+                        "secondary-fixed-dim": "#88d982",
+                        "on-secondary-container": "#217128",
+                        "primary-fixed": "#dae2ff",
+                        "surface-container-low": "#f2f3fe",
+                        "on-secondary": "#ffffff",
+                        "secondary-container": "#a0f399",
+                        "on-surface": "#191b23",
+                        "surface-variant": "#e1e2ec",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#ffd1a6",
+                        "on-primary-fixed": "#001847",
+                        "secondary-fixed": "#a3f69c",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#8b5100",
+                        "tertiary-fixed": "#ffdcbe",
+                        "primary-fixed-dim": "#b2c5ff",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#0056d2",
+                        "surface": "#faf8ff",
+                        "inverse-surface": "#2e3038",
+                        "on-tertiary-fixed": "#2c1600",
+                        "on-tertiary": "#ffffff",
+                        "surface-container": "#ededf8",
+                        "surface-dim": "#d9d9e4",
+                        "inverse-primary": "#b2c5ff",
+                        "on-background": "#191b23",
+                        "background": "#faf8ff",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e1e2ec",
+                        "primary-container": "#0056d2",
+                        "on-surface-variant": "#424654",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb870",
+                        "primary": "#0040a1",
+                        "tertiary": "#6a3c00",
+                        "surface-container-high": "#e7e7f2",
+                        "inverse-on-surface": "#f0f0fb",
+                        "outline": "#737785",
+                        "on-primary-fixed-variant": "#0040a1",
+                        "on-secondary-fixed": "#002204",
+                        "on-secondary-fixed-variant": "#005312",
+                        "on-primary-container": "#ccd8ff",
+                        "surface-bright": "#faf8ff",
+                        "outline-variant": "#c3c6d6",
+                        "secondary": "#1b6d24"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-[#faf8ff] dark:bg-slate-950 flex justify-between items-center px-6 py-4 w-full sticky top-0 z-50">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[#0040a1] dark:text-blue-400" data-icon="smart_toy">smart_toy</span>
+<span class="text-xl font-bold tracking-tight text-[#0040a1] dark:text-blue-300">Mou-Finance</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-blue-50 dark:hover:bg-slate-800 transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined text-[#191b23] dark:text-slate-400" data-icon="notifications">notifications</span>
+</button>
+</div>
+</header>
+<main class="px-6 pt-6 max-w-5xl mx-auto">
+<!-- Financial Guide Mascot Section -->
+<section class="relative mb-12 mt-8">
+<div class="bg-surface-container-low rounded-xl p-6 flex items-start gap-4 overflow-hidden">
+<div class="flex-1">
+<p class="text-label-sm uppercase tracking-[0.05em] text-tertiary font-semibold mb-1">Financial Guide</p>
+<h2 class="text-headline-md font-bold mb-2">Keep your balance in check.</h2>
+<p class="text-on-surface-variant leading-relaxed">It looks like you have 3 upcoming payments this week. Staying on top of your loans builds lasting trust in your network.</p>
+</div>
+<div class="relative w-24 h-24 shrink-0">
+<img alt="Friendly Panda Mascot" class="w-full h-full object-contain transform" data-alt="Friendly cartoon panda mascot sitting calmly with a helpful expression, matching the professional but friendly aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAexS-iiS2XH__PXqBVz1aDPIocIXhSarHhhMQKqaoZm0MghIzUpDru-tdFdQvVIE-vhWdlH__hdxtvrAEW9PNRAcbuCGchfNSoKsQhZVBjWsRxMlEWC6CwdLPRy0ajbqUavYfDVhuKxZRkC3lTe10l-k5WpcRbpLdX9yhaqjNhdNj7cgU9yEXK-s2o8e6Gsfsy6PgTQxOY-fM3XrgNaYnF84YBnvNwG6ytRozOm_cFDu-0Yf7efnUPOJO7B_8XeAglNNn88mZZsQkk"/>
+</div>
+</div>
+<!-- Editorial spacing: asymmetric bottom margin is handled by the parent container -->
+</section>
+<!-- Loan Overview Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Section: People Who Owe Me (Incoming) -->
+<section>
+<div class="flex justify-between items-end mb-6 px-2">
+<div>
+<span class="text-[0.6875rem] font-medium uppercase tracking-[0.05em] text-secondary">Receivable Funds</span>
+<h3 class="text-2xl font-extrabold tracking-tight">People Who Owe Me</h3>
+</div>
+<span class="text-xl font-bold text-secondary">+$12,450.00</span>
+</div>
+<div class="space-y-3">
+<!-- Loan Card -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex items-center justify-between border-l-4 border-secondary-fixed">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="Marcus Chen" class="w-full h-full object-cover" data-alt="Professional portrait of a man in his 30s with a warm smile, neutral studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgAiuCZN4YM0xVVpkmAlYG165zAMmmy5pbobQXCiwmyEEuNup-_Gz0G-T33gKCy1ENS2LB-ilTjhiXiERKtRD9tc4k7WvWCJCTyjrvcFkLEB_h62y5xChu6hg1vDu-xo5OoKfhYpUeaLdYfGsQbdNiceCSLBeqmsDhcniGwoLcjH5x3k35RcTfXZHTPTL8EzS77UZaRhl4R4yxm6ko6V8mZMrxLcFhUoSs3HbrY2hA4jobzLUGndVPIDjwR6-kuwMQ_m-D3_2rGeJ7"/>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Marcus Chen</h4>
+<p class="text-xs text-on-surface-variant">Due Oct 24, 2023</p>
+</div>
+</div>
+<div class="text-right">
+<div class="text-lg font-bold text-on-surface">$4,200.00</div>
+<div class="text-[0.6875rem] uppercase font-bold text-on-secondary-container bg-secondary-container px-2 py-0.5 rounded-full inline-block mt-1">Pending</div>
+</div>
+</div>
+<!-- Loan Card -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex items-center justify-between border-l-4 border-secondary-fixed">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden text-primary font-bold">
+                                SA
+                            </div>
+<div>
+<h4 class="font-bold text-on-surface">Sarah Al-Farsi</h4>
+<p class="text-xs text-on-surface-variant">Due Nov 12, 2023</p>
+</div>
+</div>
+<div class="text-right">
+<div class="text-lg font-bold text-on-surface">$8,250.00</div>
+<div class="text-[0.6875rem] uppercase font-bold text-on-secondary-container bg-secondary-container px-2 py-0.5 rounded-full inline-block mt-1">Installment</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: People I Owe (Outgoing) -->
+<section>
+<div class="flex justify-between items-end mb-6 px-2">
+<div>
+<span class="text-[0.6875rem] font-medium uppercase tracking-[0.05em] text-error">Payable Funds</span>
+<h3 class="text-2xl font-extrabold tracking-tight">People I Owe</h3>
+</div>
+<span class="text-xl font-bold text-error">-$2,840.00</span>
+</div>
+<div class="space-y-3">
+<!-- Loan Card -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex items-center justify-between border-l-4 border-error">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="Elena Rodriguez" class="w-full h-full object-cover" data-alt="Close-up portrait of a woman with glasses, looking thoughtfully into the camera, soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAnLuW1xMPbtStGOKMgvs333ZDKGEkJ6_JVcmJxM7oYEUgpAD_IIn6nOZHfylOSryg4-cVdLs1276dghKWSABS7itw9aH11_u9gXRQCgPcI3Q18x7Fm8BQHsI_kIwfSp1GYrgEETj74R6GLDloutEzn4DRez4PQHLvUly-GOl5lagmwUFiJ1HKsguh-CtIxHYBA2TDGsg1xfLRsCxASifGuLisc9F7UuWZ9JWJYlDXQQEQGwj6MvhqHqeT4VBuj2a7ExQ97TeaqVPp"/>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Elena Rodriguez</h4>
+<p class="text-xs text-on-surface-variant">Due Tomorrow</p>
+</div>
+</div>
+<div class="text-right">
+<div class="text-lg font-bold text-on-surface">$1,440.00</div>
+<div class="text-[0.6875rem] uppercase font-bold text-on-error-container bg-error-container px-2 py-0.5 rounded-full inline-block mt-1">Urgent</div>
+</div>
+</div>
+<!-- Loan Card -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm flex items-center justify-between border-l-4 border-error/30">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden text-primary font-bold">
+                                JD
+                            </div>
+<div>
+<h4 class="font-bold text-on-surface">James Dalton</h4>
+<p class="text-xs text-on-surface-variant">Due Dec 05, 2023</p>
+</div>
+</div>
+<div class="text-right">
+<div class="text-lg font-bold text-on-surface">$1,400.00</div>
+<div class="text-[0.6875rem] uppercase font-bold text-on-surface-variant bg-surface-container-high px-2 py-0.5 rounded-full inline-block mt-1">Future</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Loan Tips Section (The Sanctuary Aesthetic) -->
+<section class="mt-16 mb-8 bg-surface-container rounded-3xl p-8 flex flex-col md:flex-row items-center gap-8">
+<div class="md:w-1/3">
+<img alt="Financial Planning" class="rounded-2xl shadow-xl w-full aspect-square object-cover" data-alt="Abstract minimalist representation of golden coins stacked neatly on a white surface with long soft shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfx5ZG-7L0ze39ixqw0EUEew_vGqDjijliHNSqaOh9BhQY1Hs_ZY2JEOQN9aOGYR1w5R-QUp7rfKl00vFtwOZB7H1BkACEnQgtMnQLxeoqDkvzcFoziLF-C7BptFafHHaXvHRAvPeL8FvNFhdTylNuh2zngm62vwB2BY4yjLqhGt8HF7M3b1pQhqOeZQ-4hhBuPu0dFoPn-7wtqKZjpy7AEl6oMRXm8LEF3r57Ljxw7nhg-iaZ9BNNLk3xiKCgSBQCvW7XvhHnSNTK"/>
+</div>
+<div class="md:w-2/3">
+<span class="text-tertiary font-bold tracking-widest text-[0.6875rem] uppercase mb-4 block">Pro Tip</span>
+<h2 class="text-3xl font-extrabold text-on-surface mb-4 leading-tight">Automate your kindness.</h2>
+<p class="text-on-surface-variant text-lg mb-6 leading-relaxed">
+                    Set up automatic reminders for people who owe you. Our research shows that gentle, automated nudges increase repayment rates by 34% without straining relationships.
+                </p>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-bold hover:opacity-90 transition-opacity">
+                    Set Reminders
+                </button>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<button class="fixed bottom-28 right-6 w-16 h-16 bg-primary-container text-on-primary-container rounded-2xl shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-40 group">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+<!-- Optional Tooltip or Label -->
+<span class="absolute right-20 bg-on-surface text-surface px-3 py-1 rounded-lg text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Add New Loan</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/85 dark:bg-slate-900/85 backdrop-blur-xl rounded-t-3xl shadow-[0_-4px_24px_rgba(25,27,35,0.06)]">
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="text-[0.6875rem] font-medium tracking-wide font-label mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="text-[0.6875rem] font-medium tracking-wide font-label mt-1">Accounts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#0040a1] dark:text-blue-300 after:content-[''] after:w-1 after:h-1 after:bg-[#a3f69c] after:rounded-full after:mt-1 hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="text-[0.6875rem] font-medium tracking-wide font-label mt-1">Loans</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:opacity-80 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[0.6875rem] font-medium tracking-wide font-label mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

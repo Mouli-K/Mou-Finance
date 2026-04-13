@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Profile - Financial Sanctuary</title>
+<!-- Google Fonts: Manrope & Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#faf8ff",
+                    "on-secondary": "#ffffff",
+                    "on-primary-container": "#ccd8ff",
+                    "inverse-primary": "#b2c5ff",
+                    "on-secondary-container": "#217128",
+                    "surface-container-lowest": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#a3f69c",
+                    "primary": "#0040a1",
+                    "tertiary-fixed": "#ffdcbe",
+                    "on-primary-fixed": "#001847",
+                    "primary-container": "#0056d2",
+                    "on-surface": "#191b23",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e1e2ec",
+                    "outline-variant": "#c3c6d6",
+                    "on-background": "#191b23",
+                    "surface-dim": "#d9d9e4",
+                    "surface-container-low": "#f2f3fe",
+                    "inverse-on-surface": "#f0f0fb",
+                    "on-secondary-fixed-variant": "#005312",
+                    "tertiary": "#6a3c00",
+                    "on-secondary-fixed": "#002204",
+                    "primary-fixed": "#dae2ff",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed": "#2c1600",
+                    "on-tertiary-container": "#ffd1a6",
+                    "background": "#faf8ff",
+                    "on-error-container": "#93000a",
+                    "outline": "#737785",
+                    "tertiary-container": "#8b5100",
+                    "surface-container-high": "#e7e7f2",
+                    "secondary-container": "#a0f399",
+                    "on-primary-fixed-variant": "#0040a1",
+                    "secondary-fixed-dim": "#88d982",
+                    "tertiary-fixed-dim": "#ffb870",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "surface-tint": "#0056d2",
+                    "surface-container-highest": "#e1e2ec",
+                    "secondary": "#1b6d24",
+                    "error": "#ba1a1a",
+                    "surface": "#faf8ff",
+                    "inverse-surface": "#2e3038",
+                    "surface-container": "#ededf8",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#693c00",
+                    "on-surface-variant": "#424654"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-depth-shift {
+            background: linear-gradient(180deg, #faf8ff 0%, #f2f3fe 100%);
+        }
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf8ff;
+            color: #191b23;
+        }
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-[#faf8ff] dark:bg-slate-950 flex items-center justify-between px-6 py-4 w-full transition-opacity">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#0040a1] dark:text-blue-400 text-2xl">potted_plant</span>
+<span class="text-xl font-bold text-[#0040a1] dark:text-blue-400 font-manrope tracking-tight">Financial Sanctuary</span>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="close-up portrait of a friendly panda mascot peeking with a soft smile, 3D render style, studio lighting, pastel blue background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx96qOkMwQUaxbBywC4pa99sEgyjOHTxjRkYGTKUvOBO21a_094GWULI2NeSUvUoiVQ9B-g7tyJ1KoxLGF3hYE3IBffkmZs67xlB5biL2tTIz712W2EpHmabNND4oyOMZzEZLXzJTFemZqhemMi8OAtSV8mh-SG51WULYkvIr6v8SgxXJeAjhxyso8yRcHnDCApn-vlYiiTh9gZDGE6eYq_8vxYjuSGaI_8eGr2pyZyFVm1W4UacChMT6aXNDHvA9DGsrdxpT2NpIQ"/>
+</div>
+</header>
+<main class="px-6 mt-8 max-w-2xl mx-auto space-y-10">
+<!-- Profile Hero Section: Prominent User Section -->
+<section class="relative">
+<div class="bg-surface-container-low rounded-3xl p-8 overflow-hidden relative group">
+<!-- Intentional Asymmetry: Mascot breaking the container -->
+<div class="absolute -right-4 -bottom-6 w-40 h-40 opacity-20 transform rotate-12 transition-transform group-hover:rotate-6">
+<img class="w-full h-full object-contain" data-alt="minimalist panda mascot sitting comfortably, soft rounded shapes, high-end 3D character design, professional aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5b09sfLeLozbIun0dWatZiMBbVpKXUiGxW2sFVkJh3usBkxp4AEEnNeV_Oj6SpRNcQv5wHCP4xmLUgVRvpJjy0yXX8UM9QmPDmSZHCRFvjeVBtogLRTeZHnqWwmxvQG8OtysRg583h28P4ISUmo452jcXrZuKfWhmiChKKeSaZLb3ieQK_TVznkkovOQMwAXnI-l7vSytMq5imy9oRaWA5242Q4kBZ8ORfZbcxr6L-EqOJnprex17Qm4ra2Z8ul3LAjpw-ADiqjqv"/>
+</div>
+<div class="relative z-10 flex flex-col items-center sm:items-start sm:flex-row gap-6">
+<div class="relative">
+<div class="w-24 h-24 rounded-full bg-white p-1 shadow-lg">
+<img class="w-full h-full rounded-full object-cover" data-alt="professional portrait of a person named Alex Johnson, warm lighting, neutral background, editorial style photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALOWv_1kJKeieLPSq9sXqLPLi8i0ONUw_7I5R66RJ_j15r0cuBPB60rAD2vkswX47kZ54mj-o2xGJpirh8Jb7UsHaN_vHPTstKmPVQ_CecxDgaO03EDNwXLEO7w6Q7GkiZ_OTjH7L1fh_MsEHzwR01nsFBJRZwXgXqBToPbC-F5BsyeslKAmXEopIeijyIbGVXWhWTgwqrRQxrPENtYhJwps2W0RUT9FTi8ssabmJdCR5ZuraHCkkc9XuZDZTMaWLzY4TLZkcoa4Xr"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-secondary-fixed p-1.5 rounded-full shadow-md border-2 border-white">
+<span class="material-symbols-outlined text-on-secondary-container text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="text-center sm:text-left space-y-1">
+<h1 class="text-3xl font-extrabold text-on-surface tracking-tight">Alex Johnson</h1>
+<p class="text-on-surface-variant font-medium">Premium Member since 2022</p>
+<div class="pt-4">
+<span class="bg-primary text-white text-[10px] font-bold uppercase tracking-[0.1em] px-3 py-1 rounded-full">Sanctuary Tier</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Personal Data Fields (Editorial Layout) -->
+<section class="space-y-6">
+<h2 class="text-xl font-bold text-on-surface ml-2">Account Identity</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Mobile Field -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all hover:bg-surface-bright">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">smartphone</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Mobile Number</span>
+<span class="text-lg font-semibold text-on-surface">+1 (555) 234-8901</span>
+</div>
+</div>
+</div>
+<!-- Email Field -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0_4px_20px_rgba(0,0,0,0.02)] transition-all hover:bg-surface-bright">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">mail</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Email Address</span>
+<span class="text-lg font-semibold text-on-surface">alex.j@financial.co</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Cloud Data Sync Specialized Section -->
+<section class="bg-primary p-1 rounded-3xl overflow-hidden shadow-xl">
+<div class="bg-white rounded-[1.35rem] p-8 relative overflow-hidden">
+<!-- Glassmorphism decorative element -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-primary-container/10 rounded-full blur-3xl"></div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-6 relative z-10">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 bg-secondary-container rounded-2xl flex items-center justify-center rotate-3 group-hover:rotate-0 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-container text-3xl" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+</div>
+<div>
+<h3 class="text-xl font-bold text-on-surface">Cloud Data Sync</h3>
+<p class="text-sm text-on-surface-variant max-w-[240px]">Your financial vault is encrypted and mirrored across 3 secure nodes.</p>
+</div>
+</div>
+<!-- Toggle UI -->
+<div class="flex items-center gap-4 bg-surface-container-low px-4 py-2 rounded-full">
+<span class="text-xs font-bold text-on-secondary-container uppercase tracking-tighter">Secure Status</span>
+<div class="w-12 h-6 bg-secondary-container rounded-full relative cursor-pointer shadow-inner">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full shadow-sm"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Advisory Section (Tertiary/Warmth) -->
+<section class="flex gap-6 items-start bg-tertiary-fixed/30 p-6 rounded-3xl">
+<div class="shrink-0 pt-2">
+<img class="w-16 h-16 object-contain" data-alt="close up of a panda mascot with glasses looking helpful and wise, soft 3D animation style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBOg1-K6cPnW3KSpGiJ7sFP96MwBWXb_EIv-E8EvW6st1Hon4Pr-zRDf9QwjXsXANmMzNeAoLP1IR4E-rRON1Ssii-_zdhufdgcxRUUBM5eDE1GiBUxOiYn3Bl_Ul19i_rbSzYy92P_AGy9P8M_HVb2ns-aQlOkZw4LES6A0sujozqJ-7MzRjELV3gaqzpm9QzLGvkKJBDexrgMZ0pMDzTQDw2T0X5Zt-qei_y634XLmlPw89ZmLQ9hCWQmXK68LPUxxua9pLzHSrTe"/>
+</div>
+<div class="space-y-2">
+<h4 class="font-manrope font-bold text-on-tertiary-fixed-variant">Wise Advice</h4>
+<p class="text-sm leading-relaxed text-on-tertiary-fixed-variant/80">"Alex, having your data synced ensures your sanctuary is always up to date. Remember to review your security keys once a quarter!"</p>
+<a class="inline-block text-xs font-bold text-tertiary uppercase tracking-widest hover:underline mt-2" href="#">Security Checklist →</a>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-3 pb-8 bg-[#faf8ff]/85 dark:bg-slate-900/85 backdrop-blur-xl shadow-[0_-4px_24px_rgba(25,27,35,0.06)] rounded-t-3xl">
+<a class="flex flex-col items-center justify-center text-[#191b23]/60 dark:text-slate-400 transition-colors hover:text-[#0056d2]" href="#">
+<span class="material-symbols-outlined">home_app_logo</span>
+<span class="font-inter text-[11px] uppercase tracking-wider font-semibold mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#191b23]/60 dark:text-slate-400 transition-colors hover:text-[#0056d2]" href="#">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-inter text-[11px] uppercase tracking-wider font-semibold mt-1">Accounts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#191b23]/60 dark:text-slate-400 transition-colors hover:text-[#0056d2]" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-inter text-[11px] uppercase tracking-wider font-semibold mt-1">Loans</span>
+</a>
+<!-- ACTIVE TAB: Profile -->
+<a class="flex flex-col items-center justify-center text-[#0040a1] dark:text-[#a3f69c] after:content-[''] after:w-1 after:h-1 after:bg-[#a3f69c] after:rounded-full after:mt-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-inter text-[11px] uppercase tracking-wider font-semibold mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #0040a1;
+  --color-primary-container: #0056d2;
+  --color-primary-fixed: #dae2ff;
+  --color-on-primary: #ffffff;
+  --color-on-primary-fixed: #001847;
+
+  --color-secondary: #1b6d24;
+  --color-secondary-container: #a0f399;
+  --color-tertiary-fixed: #ffdcbe;
+  --color-on-tertiary-fixed-variant: #693c00;
+
+  --color-error: #ba1a1a;
+  --color-error-container: #ffdad6;
+  --color-on-error-container: #93000a;
+
+  --color-surface: #f6f4fc;
+  --color-surface-bright: #fbf8ff;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f0effa;
+  --color-surface-container: #e8e8f3;
+  --color-surface-container-high: #dfe0ec;
+  --color-on-surface: #171923;
+  --color-on-surface-variant: #4b5365;
+
+  --color-outline: #7d8393;
+  --color-outline-variant: #cbd1df;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at top left, rgba(218, 226, 255, 0.72), transparent 32%),
+      linear-gradient(180deg, #fbf8ff 0%, #f6f4fc 42%, #eef0f8 100%);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
+
+@utility pt-safe-top {
+  padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+}
+
+@utility top-safe-top {
+  top: env(safe-area-inset-top, 0px);
+}
+
+.recharts-default-tooltip {
+  border: none !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 12px 30px rgba(15, 32, 77, 0.12) !important;
+}
